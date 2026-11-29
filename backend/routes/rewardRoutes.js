@@ -33,22 +33,10 @@ router.get("/status", requireAuth, async(req, res)=>{ //first we go into the pet
     }
 
     catch (error) {
-    console.error("Pet purchase failed:", error);
-
-    if (error.code === "P2002") {
-        return res.status(400).json({
-            message: "Pet is already unlocked"
-        });
-    }
-
-    if (error.status === 403) {
-        return res.status(403).json({
-            message: error.message
-        });
-    }
+    console.error("Reward status failed:", error);
 
     res.status(500).json({
-        message: "Unable to purchase pet"
+        message: "Unable to load reward status"
     });
 }
 });
@@ -164,6 +152,20 @@ res.status(201).json({
     }
 
     catch(error){ //unsuccesfully pet addition
+        console.error("Pet purchase failed:", error);
+
+    if (error.code === "P2002") {
+        return res.status(400).json({
+            message: "Pet is already unlocked"
+        });
+    }
+
+    if (error.status === 403) {
+        return res.status(403).json({
+            message: error.message
+        });
+    }
+
         res.status(500).json({ //the error code 
             message: "unable to unlock pet" // the error message
         });
