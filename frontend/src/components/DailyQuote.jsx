@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import './DailyQuote.css'
 
 function DailyQuote() {
   // Stores the daily inspirational quote in state.
