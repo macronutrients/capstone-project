@@ -7,6 +7,7 @@ import confetti from 'canvas-confetti' //for confetti effect
 import EditHabit from '../components/EditHabit'
 import Sidebar from '../components/Sidebar'
 import HabitIcon from '../components/HabitIcon'
+import DailyQuote from '../components/DailyQuote'
 import petBed from '../assets/pet-bed.png'
 import streakFire from '../assets/streak-fire.png' //the image that Im using for the streak symbol
 
@@ -128,15 +129,12 @@ const [currentPet, setCurrentPet] = useState(null)
   async function completeHabit(id) {
     try {
       // Sends a request to complete the habit.
-      const response = await fetch(
-        `http://localhost:3000/habits/${id}/complete`,
-        {
-          method: 'PATCH',
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
+      const response = await fetch(`http://localhost:3000/habits/${id}/complete`, {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${token}`,
         },
-      )
+      })
       const data = await response.json()
 
       if (!response.ok) {
@@ -311,6 +309,7 @@ const [currentPet, setCurrentPet] = useState(null)
         <p id="amount">0</p>
       </div>
       <main className='home-content'>
+        <DailyQuote />
         {/* Section for adding a new habit */}
         <div className='add-habit'>
           <input
