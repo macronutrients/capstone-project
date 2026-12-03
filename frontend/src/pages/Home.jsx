@@ -22,7 +22,7 @@ function Home() {
   const [editingHabitId, setEditingHabitId] = useState(null)
 
   const [streak, setStreak] = useState(0)
-  const [stars, setStars] = useState(0)
+  
 
   // Stores the ID of the habit with the open menu.
   const [openMenuId, setOpenMenuId] = useState(null)
@@ -37,7 +37,7 @@ const [currentPet, setCurrentPet] = useState(null)
   async function getUser(){
     try { //literal copy and paste of get habit with minor changes
       // Sends a request to get the habit list.
-      const response = await fetch('http://localhost:3000/auth/me', { //fetching a different address auth/me now
+      const response = await fetch('/auth/me', { //fetching a different address auth/me now
         headers: { Authorization: `Bearer ${token}` }, //what our backend code expects to see in the authorization process
       })
       const data = await response.json()
@@ -48,9 +48,22 @@ const [currentPet, setCurrentPet] = useState(null)
       }
       // Stores the retrieved streak in the data.streak react state.
       setStreak(data.streak) //takes the streak from the backend and updates react state
+      
+      const rewardResponse = await fetch('/rewards/status', {
+  headers: {
+    Authorization: `Bearer ${token}`,
+  },
+})
+
+// if (rewardResponse.ok) {
+//   const rewardData = await rewardResponse.json()
+//   setStars(rewardData.stars)
+// } else {
+//   console.error('Unable to retrieve stars')
+// }
 
 
-      const collectionResponse = await fetch(`http://localhost:3000/pets/collection/${data.id}`, {
+      const collectionResponse = await fetch(`/pets/collection/${data.id}`, {
         headers:{Authorization: `Bearer ${token}`},
       }, )
       if(!collectionResponse.ok){
@@ -71,7 +84,7 @@ const [currentPet, setCurrentPet] = useState(null)
   async function getHabits() {
     try {
       // Sends a request to get the habit list.
-      const response = await fetch('http://localhost:3000/habits', { //still fetching the address but now we have isntructions for this address that were fetching
+      const response = await fetch('/habits', { //still fetching the address but now we have isntructions for this address that were fetching
         headers: { Authorization: `Bearer ${token}` }, //what our backend code expects to see in the authorization process
       })
       const data = await response.json()
@@ -96,7 +109,7 @@ const [currentPet, setCurrentPet] = useState(null)
 
     try {
       // Sends a request with the new habit data to the backend.
-      const response = await fetch('http://localhost:3000/habits', {
+      const response = await fetch('/habits', {
         method: 'POST',
         headers: {
           // Tells the backend that the data is in JSON format.
@@ -119,7 +132,6 @@ const [currentPet, setCurrentPet] = useState(null)
       setHabits((prevHabits) => [newHabit, ...prevHabits])
       // Empties the input field.
       setHabitDescription('')
-      setStars((previousStars) => previousStars + 1)
     } catch (error) {
       console.error('Error creating habit:', error)
     }
@@ -129,7 +141,7 @@ const [currentPet, setCurrentPet] = useState(null)
   async function completeHabit(id) {
     try {
       // Sends a request to complete the habit.
-      const response = await fetch(`http://localhost:3000/habits/${id}/complete`, {
+      const response = await fetch(`/habits/${id}/complete`, {
         method: 'PATCH',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -162,7 +174,7 @@ const [currentPet, setCurrentPet] = useState(null)
   async function deleteHabit(id) {
     try {
       // Sends a request to delete the habit.
-      const response = await fetch(`http://localhost:3000/habits/${id}`, {
+      const response = await fetch(`/habits/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -295,19 +307,7 @@ const [currentPet, setCurrentPet] = useState(null)
       )}
       <Sidebar />
       
-      <div id="stars">
-        
-       <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          height="24px"
-          width="24px"
-          fill="#008800"
-        >
-          <path d="M8.85,16.83L12,14.93l3.15,1.93l-0.82-3.6l2.78-2.4l-3.65-0.33L12,7.13L10.55,10.5L6.9,10.83l2.78,2.43L8.85,16.83ZM5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21Z" />
-        </svg>
-        <p id="amount">0</p>
-      </div>
+      
       <main className='home-content'>
         <DailyQuote />
         {/* Section for adding a new habit */}
