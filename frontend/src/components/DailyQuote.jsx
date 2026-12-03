@@ -12,7 +12,7 @@ function DailyQuote() {
     // Gets the previously saved quote from localStorage.
     const savedQuote = JSON.parse(localStorage.getItem('dailyQuote') || 'null')
 
-    // Sets the quote to display if it was saved today.
+    // Uses the saved quote if it was fetched today.
     if (savedQuote && savedQuote.date === today) {
       setQuote(savedQuote.quote)
       return
@@ -25,7 +25,14 @@ function DailyQuote() {
       if (!response.ok) {
         throw new Error('Failed to fetch daily quote')
       }
-      const data = await response.json()
+      let data = await response.json()
+      // Requests another quote if it matches the previously saved quote.
+      if (savedQuote && data.quote === savedQuote.quote.quote) {
+        const newResponse = await fetch('http://localhost:3000/quotes/daily')
+        if (newResponse.ok) {
+          data = await newResponse.json()
+        }
+      }
 
       // Saves the new quote with today's date.
       localStorage.setItem(
