@@ -30,7 +30,7 @@ function HabitDetail() {
     setIsEditing(false) // Closes the editing form when loading another habit.
     try {
       // Sends a request to get the habit from the backend.
-      const response = await fetch(`http://localhost:3000/habits/${id}`, {
+      const response = await fetch(`/habits/${id}`, {
         headers: {
           // Sends the authentication token for user verification.
           Authorization: `Bearer ${token}`,
@@ -54,7 +54,7 @@ function HabitDetail() {
   async function getCompletions() {
     try {
       // Sends a request to get the completion dates from the backend.
-      const response = await fetch(`http://localhost:3000/habits/${id}/completions`, {
+      const response = await fetch(`/habits/${id}/completions`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

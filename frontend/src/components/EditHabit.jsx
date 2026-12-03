@@ -27,7 +27,7 @@ function EditHabit({ habit, onSave, onCancel, showNotes = false }) {
 
     try {
       // Sends a request to the backend to update the habit.
-      const response = await fetch(`http://localhost:3000/habits/${habit.id}`, {
+      const response = await fetch(`/habits/${habit.id}`, {
         method: 'PATCH',
         headers: {
           // Specifies that the data is in JSON format.
