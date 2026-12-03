@@ -19,8 +19,7 @@ function DailyQuote() {
     }
     try {
       // Sends a request to get a new quote from the backend.
-      const response = await fetch('http://localhost:3000/quotes/daily')
-
+      const response = await fetch('/quotes/daily')
       // Checks if the request failed.
       if (!response.ok) {
         throw new Error('Failed to fetch daily quote')
@@ -28,7 +27,7 @@ function DailyQuote() {
       let data = await response.json()
       // Requests another quote if it matches the previously saved quote.
       if (savedQuote && data.quote === savedQuote.quote.quote) {
-        const newResponse = await fetch('http://localhost:3000/quotes/daily')
+       const newResponse = await fetch('/quotes/daily')
         if (newResponse.ok) {
           data = await newResponse.json()
         }
