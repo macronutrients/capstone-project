@@ -1,0 +1,116 @@
+.daily-quote {
+  position: relative;
+  isolation: isolate; /* Keeps the quote's layering separate from other elements. */
+  box-sizing: border-box; /* Includes padding and borders in the size. */
+  width: 500px;
+  max-width: 90%;
+  margin: -50px auto 35px;
+  padding: 22px 35px;
+  text-align: center;
+  font-family: Georgia, serif;
+  animation: quoteFadeIn 1.5s ease-out;
+}
+
+/* Decorative layers */
+.daily-quote::before,
+.daily-quote::after {
+  content: '';
+  position: absolute;
+}
+
+/* Gradient background */
+.daily-quote::after {
+  inset: -45px clamp(-100px, -6vw, -25px); /* Makes the background go beyond the edges of the quote. */
+  z-index: -2; /* Keeps the gradients behind the decorative image and quote text. */
+
+  background:
+    radial-gradient(
+      ellipse 24% 45% at 57% 30%,
+      #ffefdd 0%,
+      rgba(255, 239, 221, 0.9) 30%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 25% 45% at 38% 75%,
+      #ffe8c9 0%,
+      rgba(255, 232, 201, 0.9) 30%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 30% 60% at 78% 65%,
+      #e9c5ed 0%,
+      rgba(233, 197, 237, 0.9) 35%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 30% 55% at 25% 35%,
+      #eac2d5 0%,
+      rgba(234, 194, 213, 0.9) 35%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse at center,
+      #83a9fc 25%,
+      rgba(249, 215, 206, 0.8) 55%,
+      transparent 100%
+    );
+
+  /* Fades the edges of the background. */
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    black 25%,
+    rgba(0, 0, 0, 0.9) 45%,
+    rgba(0, 0, 0, 0.5) 75%,
+    transparent 100%
+  );
+}
+
+/* Decorative image */
+.daily-quote::before {
+  top: -23px;
+  left: 0;
+  width: 220px;
+  height: 95px;
+  background: url('../assets/quote-decoration.png') no-repeat center;
+  background-size: contain;
+  filter: drop-shadow(1px 2px 2px rgba(65, 45, 20, 0.15));
+  z-index: -1; /* Keeps the image behind the quote text. */
+}
+
+.quote-text {
+  margin: 0 auto 8px;
+  color: #382644;
+  font-size: 17px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance; /* Makes the lines of text similar in length to each other. */
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.quote-author {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #624b76;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Decorative lines on both sides of the author's name */
+.quote-line {
+  width: 25px;
+  height: 1px;
+  background: rgba(98, 75, 118, 0.4);
+}
+
+/* Makes the quote appear gradually. */
+@keyframes quoteFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
