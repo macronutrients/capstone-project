@@ -12,7 +12,7 @@ const [stars, setStars] = useState(0)
 const [buyingPetId, setBuyingPetId] = useState(null)
 const [purchaseMessage, setPurchaseMessage] = useState('')
 
-    useEffect(()=>{
+    useEffect(()=>{ //loading pets stars IDs 
         const controller = new AbortController()
 
         async function loadPets(){
@@ -20,7 +20,7 @@ const [purchaseMessage, setPurchaseMessage] = useState('')
                 const response = await fetch ('http://localhost:3000/pets',{
                     signal:controller.signal,
                 })
-
+//connection failure
                 if(!response.ok){
                     throw new Error("Could not load the pet shop.")
 
@@ -71,8 +71,35 @@ if (token) {
         loadPets()
         return () => controller.abort()
     }, [])
+    async function buyPet(pet){ //for the actual unlocking of the pet
+        const token = localStorage.getItem("token")//get the password
+        if(!token){ //authorization fail/middleware
+            setPurchaseMessage("Please log in to unlock pets.")
+            return
+        }
+        setBuyingPetId(pet.id)
+        setPurchaseMessage("")
+        try{//the server needed to unlock the pet
+            const response = await fetch(`http://localhost:3000/rewards/unlock/${pet.id}`, 
+                {
+                    method:"POST", headers: {Authorization: `Bearer ${token}`},
+                },
+            )
+            const data = await response.json()
+            if(!response.ok){
+                throw new Error(data.message|| "Could not unlock pet.") //authorization fail
+            }
 
-    return (
+            setStars(data.stars)
+            setOwnedPetIds((previous)=> [...previous, pet.id])
+            setPurchaseMessage(`${pet.name || pet.apiPetId} unlocked!`)
+        } catch (error){
+            setPurchaseMessage(error.message)
+        }finally{
+            setBuyingPetId(null)
+        }
+    }
+    return ( // what the shop page actually displays the loading the pets from the data the stars 
         <div className="shop-page">
             <Sidebar/>
             <main className="shop-content">

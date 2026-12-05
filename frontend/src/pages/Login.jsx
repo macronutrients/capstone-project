@@ -33,7 +33,7 @@ function Login() {
       localStorage.setItem("token", data.token);
 
       setMessage("Login successful!");
-
+      sessionStorage.setItem("showLoginCelebration", "true");
       navigate("/home");
 
     } catch (error) {

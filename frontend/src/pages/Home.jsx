@@ -12,7 +12,10 @@ import streakFire from '../assets/streak-fire.png' //the image that Im using for
 
 function Home() {
   //this is where we show if the flash message is visible or not
-  const [showWelcomeEffect, setShowWelcomeEffect] = useState(true)
+  const [showWelcomeEffect, setShowWelcomeEffect] = useState(
+    () => sessionStorage.getItem("showLoginCelebration")=== "true" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  )
+
   // Stores the habit description typed into the input field.
   const [habitDescription, setHabitDescription] = useState('')
   // Stores the list of habits.
@@ -20,7 +23,7 @@ function Home() {
   // Stores the ID of the habit being edited.
   const [editingHabitId, setEditingHabitId] = useState(null)
 
-  const [streak, setStreak] = useState(0)
+  const [streak, setStreak] = useState(0) //creates the react state
   const [stars, setStars] = useState(0)
 
   // Stores the ID of the habit with the open menu.
@@ -30,7 +33,6 @@ function Home() {
   const navigate = useNavigate()
 
   const token = localStorage.getItem('token') //frontend longer term storagelocalstorage, used and get token from it and call it token
-const guestPetImageUrl = localStorage.getItem('guestPetImageUrl')
 const [currentPet, setCurrentPet] = useState(null)
   // fixes the issue of starting with streak 0 when not touching the habits yet, 
   async function getUser(){
@@ -154,7 +156,7 @@ const [currentPet, setCurrentPet] = useState(null)
           return habit
         }),
       )
-      setStreak(data.user.streak)
+      setStreak(data.user.streak) // what we use to update the streak on a habit completion
     } catch (error) {
       console.error('Error completing habit:', error)
     }
@@ -218,7 +220,8 @@ const [currentPet, setCurrentPet] = useState(null)
     getHabits()
     getUser() //the new function that we created to deal with the streaks updating when loading the page
     }
-
+    sessionStorage.removeItem("showLoginCelebration")
+    if(!showWelcomeEffect) return //reduced motion stuff 
 
   //skipping if option selected
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -292,6 +295,17 @@ const [currentPet, setCurrentPet] = useState(null)
 
   return (
     <div className='home-page'>{/*show the effect before anything else*/}
+    <svg className="streak-filter_"
+    width="0"
+    height="0"
+    aria-hidden="true"
+    focusable="false"
+    >
+      <defs><filter id="flame-tip-ripple" x="-25%" y="-25%" width="150%" height="150%" colorInterpolationFilters="sRGB"><feTurbulence type="fractalNoise" baseFrequency ="0.025 0.045" numOctaves='2' seed='4' result='flame-noise'>
+        <animate attributeName="baseFrequency" values="0.025 0.045;0.035 0.065;0.025 0.045" dur="1.6s" repeatCount="indefinite"/>
+        </feTurbulence><feDisplacementMap in="SourceGraphic" in2="flame-noise" scale = "10" xChannelSelector="R" yChannelSelector='G'/>
+        </filter></defs>
+    </svg>
       {showWelcomeEffect && (
         <div className='welcome-flash' aria-hidden='true'/>
       )}
@@ -438,16 +452,17 @@ const [currentPet, setCurrentPet] = useState(null)
         <img src={petBed} alt='Pet bed' className='pet-bed' />
         <div className="pet-with-streak">
          <img 
-        src={guestPetImageUrl || "/images/pets/Nitro.png"}
-      alt = {guestPetImageUrl ? 'Duck' : 'Starter pet rock'}
+        src={currentPet?.imageUrl || "/images/pets/Nitro.png"}
+      alt={currentPet?.name || currentPet?.apiPetId || 'Starter pet rock'}
     className="pet-on-bed"/>
     <div className = "streak-display"
       role="img"
       aria-label={`${streak} ${streak === 1 ? 'day': 'days'} streak`}>
 
         
-      <img src={streakFire} alt='' />
-      <span className="streak-number" aria-hidden="true">{streak}</span>
+      <img src={streakFire} alt=''/>
+      {/*this is what allows us to the see our streak number in the fire */}
+      <span className="streak-number" aria-hidden="true">{streak}</span> 
     </div>
     </div>
     <img src={petBed} alt="" className="pet-bed-rim"/>

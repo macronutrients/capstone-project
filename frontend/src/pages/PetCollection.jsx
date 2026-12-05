@@ -12,10 +12,10 @@ const [collection, setCollection] = useState([])
 const [loading, setLoading] = useState(Boolean(token))
 const [error, setError] = useState('')
 const [selecting, setSelecting] = useState(false)
-
+// here we create the pet card for each pet ofcourse for the pets that the user actually owns using the servers
 useEffect(() => {
-  if (!token) return
-  const controller = new AbortController()
+  if (!token) return //authentication
+  const controller = new AbortController()//cleanup function
 async function loadCollection(){
   try { const userResponse = await fetch ('http://localhost:3000/auth/me',
     {headers: {Authorization: `Bearer ${token}` }, 
@@ -58,12 +58,18 @@ setCollection(data)
 loadCollection()
 return () => controller.abort()}, [token])
 async function selectPet(petId){
+  if(!token){
+    if(petId === "starter"){
+      navigate('/home')
+    }
+    return
+  }
   setSelecting(true)
   setError("")
 
   try { 
   const response = await fetch(
-    `http://localhost:3000/pets/${petId}/select`,
+    `http://localhost:3000/pets/${petId}/select`, // only the logged in users pet collection because of this
  {
   method: "PATCH", headers: {Authorization: `Bearer ${token}` },
  }, )
@@ -80,9 +86,10 @@ navigate('/home')
 }
 
 
-  return (
+  return ( // what the actual page displays the cards for each pet in the pet collection 
     <div className='pet-collection-page'>
       <Sidebar />
+
 
       <main className='pet-collection-content'>
          <h1>Choose a pet</h1>
@@ -91,11 +98,20 @@ navigate('/home')
     {error && <p role="alert">{error}</p>}
 
     {token && !loading && !error && collection.length === 0 && (
-      <p>You do not own any pets yet. Visit the Shop to unlock one.</p>
+      <p>Visit the shop to unlock more pets!!</p>
     )}
-    {!token && <p>Please log in to view your pet collection.</p>}
-  <ul className="guest-pet-grid"> {token && (
-    collection.map((entry) => (
+    {!token && <p>Please log in to unlock more pets!!</p>}
+  <ul className="guest-pet-grid">
+    {/*adding the pet rock to always be their by default */}
+    <li className="guest-pet-card" key="starter-rock"> 
+      <img src="/images/pets/Nitro.png" alt="Starter pet rock"/>
+      <span>Nitro</span>
+      <button type="button" onClick={()=> selectPet("starter")} disabled={selecting}>
+        Select
+      </button>
+    </li>
+    {token && (
+      collection.map((entry)=>(
       <li className="guest-pet-card" key={entry.id}>
       <img src={entry.pet.imageUrl} 
       alt ={entry.pet.name || entry.pet.apiPetId}/>

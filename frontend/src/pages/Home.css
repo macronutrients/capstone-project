@@ -262,17 +262,14 @@ grid-area: 1 / 1;
 .streak-filter_{
 position: absolute;}
 .streak-flame-base{
-  mask-image: linear-gradient(to bottom, tranpsarent 35%, black 58%); 
+  mask-image: linear-gradient(to bottom, transparent 35%, black 58%);
 }
 
 .streak-flame-tips{
   filter: url("#flame-tip-ripple");
-  mask-image: linear-gradient(tobottom, black 35%, transparent 58%);
+  mask-image: linear-gradient(to bottom, black 35%, transparent 58%);
 }
 
-streak-display .streak-flame-tips{
-  display:none;
-}
 
 
 .streak-number{

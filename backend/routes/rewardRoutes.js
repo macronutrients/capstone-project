@@ -122,7 +122,7 @@ const result = await prisma.$transaction(async (tx) => {
         error.status = 403;
         throw error;
     }
-
+//adds the pet to the collection updates the database tx does that
     const unlockedPet = await tx.petCollection.create({
         data: {
             userId: req.user.id,
@@ -132,7 +132,7 @@ const result = await prisma.$transaction(async (tx) => {
             pet: true
         }
     });
-
+// basically just showing the users current information
     const updatedUser = await tx.user.findUnique({
         where: { id: req.user.id },
         select: { stars: true }
