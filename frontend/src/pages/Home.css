@@ -266,7 +266,7 @@ position: absolute;}
 }
 
 .streak-flame-tips{
-  filter: url("#flame-tip-ripple");
+  filter: none;/*url("#flame-tip-ripple");*/
   mask-image: linear-gradient(to bottom, black 35%, transparent 58%);
 }
 

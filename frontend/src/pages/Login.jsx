@@ -6,11 +6,17 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
   async function handleLogin(event) {
     event.preventDefault();
+
+    if (loading) return;
+
+    setLoading(true);
+    setMessage("");
 
     try {
       const response = await fetch("/auth/login", {
@@ -37,8 +43,10 @@ function Login() {
       navigate("/home");
 
     } catch (error) {
-      setMessage(error.message);
-    }
+    setMessage(error.message);
+    } finally {
+    setLoading(false);
+}
   }
 
   return (
@@ -74,18 +82,19 @@ function Login() {
           required
         />
 
-        <button type="submit" id="login">
-          Login
+        <button type="submit" id="login" disabled={loading}>
+          {loading ? "Logging in..." : "Login"}
         </button>
       </form>
 
       <button
-        type="button"
-        id="sign_up"
+      type="button"
+       id="sign_up"
+       disabled={loading}
         onClick={() => navigate("/register")}
-      >
-        Sign Up
-      </button>
+        >
+       Sign Up
+    </button>
 
       <p id="message">{message}</p>
     </div>

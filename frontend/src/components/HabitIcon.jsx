@@ -122,7 +122,7 @@ function HabitIcon({ description }) {
 
       try {
         // Requests a matching icon URL from the backend.
-        const response = await fetch(`http://localhost:3000/icons/search?term=${encodeURIComponent(description)}`, { signal: controller.signal },)
+        const response = await fetch(`/icons/search?term=${encodeURIComponent(description)}`, { signal: controller.signal },)
         const data = await response.json()
 
         // Checks if the request failed and logs the error.

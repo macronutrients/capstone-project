@@ -59,9 +59,9 @@
     background-color: #F25560;
     padding: 50px;
     background-size:contain;
-    color: #F25560;
+    color: #000000;
+   font-weight: bolder;
     font-size: x-large;
-    
 }
 
 .login-page button:hover

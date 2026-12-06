@@ -17,7 +17,7 @@ const [purchaseMessage, setPurchaseMessage] = useState('')
 
         async function loadPets(){
             try{
-                const response = await fetch ('http://localhost:3000/pets',{
+                const response = await fetch('/pets', {
                     signal:controller.signal,
                 })
 //connection failure
@@ -36,7 +36,7 @@ const [purchaseMessage, setPurchaseMessage] = useState('')
 
 if (token) {
     const statusResponse = await fetch(
-        'http://localhost:3000/rewards/status',
+        '/rewards/status',
         {
             headers: {
                 Authorization: `Bearer ${token}`

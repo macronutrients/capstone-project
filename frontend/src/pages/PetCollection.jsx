@@ -17,7 +17,7 @@ useEffect(() => {
   if (!token) return //authentication
   const controller = new AbortController()//cleanup function
 async function loadCollection(){
-  try { const userResponse = await fetch ('http://localhost:3000/auth/me',
+  try { const userResponse = await fetch ('/auth/me',
     {headers: {Authorization: `Bearer ${token}` }, 
   signal: controller.signal, 
 }
@@ -28,7 +28,7 @@ if (!userResponse.ok){
 
 const user = await userResponse.json()
 const response = await fetch(
-  `http://localhost:3000/pets/collection/${user.id}`,
+  `/pets/collection/${user.id}`,
 {
   headers:{Authorization: `Bearer ${token}`}, signal: controller.signal,
 },)
@@ -69,7 +69,7 @@ async function selectPet(petId){
 
   try { 
   const response = await fetch(
-    `http://localhost:3000/pets/${petId}/select`, // only the logged in users pet collection because of this
+    `/pets/${petId}/select`,
  {
   method: "PATCH", headers: {Authorization: `Bearer ${token}` },
  }, )
