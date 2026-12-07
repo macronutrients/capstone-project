@@ -80,7 +80,7 @@ if (token) {
         setBuyingPetId(pet.id)
         setPurchaseMessage("")
         try{//the server needed to unlock the pet
-            const response = await fetch(`http://localhost:3000/rewards/unlock/${pet.id}`, 
+            const response = await fetch(`/rewards/unlock/${pet.id}`,
                 {
                     method:"POST", headers: {Authorization: `Bearer ${token}`},
                 },
