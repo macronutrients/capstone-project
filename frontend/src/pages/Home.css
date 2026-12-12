@@ -32,9 +32,10 @@
   scrollbar-width: none; /* Hides the scrollbar. */
 }
 
-/* Adds space above the "My Habits" heading */
+/* "My Habits" heading */
 .home-content h2 {
-  margin-top: 40px;
+  margin-top: 15px;
+  color: #471962;
 }
 
 /* New habit section */
@@ -43,6 +44,7 @@
   gap: 10px;
   width: 100%;
   max-width: 500px; /* Prevents the section from becoming too wide. */
+  margin-bottom: 15px;
 }
 
 .add-habit input {

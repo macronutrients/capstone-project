@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Eye, Pencil, Trash2 } from 'lucide-react';
+import { Snackbar, Alert } from '@mui/material'
 import confetti from 'canvas-confetti' //for confetti effect
 import EditHabit from '../components/EditHabit'
 import Sidebar from '../components/Sidebar'
@@ -22,10 +23,14 @@ function Home() {
   const [editingHabitId, setEditingHabitId] = useState(null)
 
   const [streak, setStreak] = useState(0)
-  
-
   // Stores the ID of the habit with the open menu.
   const [openMenuId, setOpenMenuId] = useState(null)
+  // Stores the notification.
+  const [alert, setAlert] = useState({
+    open: false,
+    message: '',
+    severity: 'success',
+  })
 
   // Used to navigate to the Habit Detail page.
   const navigate = useNavigate()
@@ -36,7 +41,6 @@ const [currentPet, setCurrentPet] = useState(null)
   // fixes the issue of starting with streak 0 when not touching the habits yet, 
   async function getUser(){
     try { //literal copy and paste of get habit with minor changes
-      // Sends a request to get the habit list.
       const response = await fetch('/auth/me', { //fetching a different address auth/me now
         headers: { Authorization: `Bearer ${token}` }, //what our backend code expects to see in the authorization process
       })
@@ -81,6 +85,7 @@ const [currentPet, setCurrentPet] = useState(null)
       console.error('Error loading habits:', error)
     }
   }
+  
   async function getHabits() {
     try {
       // Sends a request to get the habit list.
@@ -184,15 +189,17 @@ const [currentPet, setCurrentPet] = useState(null)
 
       if (!response.ok) {
         console.error(data.message)
+        showAlert('Error deleting habit', 'error')
         return
       }
 
       // Removes the deleted habit from the list.
       setHabits((prevHabits) => prevHabits.filter((habit) => habit.id !== id))
       // Shows a message after deleting.
-      alert(data.message)
+      showAlert(data.message)
     } catch (error) {
       console.error('Error deleting habit:', error)
+      showAlert('Error deleting habit', 'error')
     }
   }
 
@@ -220,6 +227,16 @@ const [currentPet, setCurrentPet] = useState(null)
     } else {
       setOpenMenuId(id) // Opens the menu for the selected habit.
     }
+  }
+  
+  // Shows a notification.
+  function showAlert(message, severity = 'success') {
+    setAlert({ open: true, message, severity })
+  }
+
+  // Closes the notification.
+  function handleCloseAlert() {
+    setAlert(prev => ({ ...prev, open: false }))
   }
 
   // Loads the habits when the page opens.
@@ -307,9 +324,9 @@ const [currentPet, setCurrentPet] = useState(null)
       )}
       <Sidebar />
       
-      
       <main className='home-content'>
         <DailyQuote />
+        <h2>My Habits</h2>
         {/* Section for adding a new habit */}
         <div className='add-habit'>
           <input
@@ -321,9 +338,7 @@ const [currentPet, setCurrentPet] = useState(null)
 
           <button onClick={addHabit}>Add</button>
         </div>
-
-        
-        <h2>My Habits</h2>
+       
         <p>{habitMessage}</p>
 
         <div className='habit-list'>
@@ -432,6 +447,31 @@ const [currentPet, setCurrentPet] = useState(null)
           })}
         </div>
       </main>
+
+      {/* Displays a notification after a habit deletion. */}
+      <Snackbar
+        open={alert.open}
+        autoHideDuration={3000} // Automatically closes after 3 seconds.
+        onClose={handleCloseAlert}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        <Alert
+          onClose={handleCloseAlert}
+          severity={alert.severity}
+          sx={{
+            backgroundColor: alert.severity === 'success' ? '#7963c4' : '#c4545f',
+            color: 'white',
+            borderRadius: '8px',
+            boxShadow: 3,
+            '& .MuiAlert-icon': {
+              color: 'white',
+            },
+          }}
+        >
+          {alert.message}
+        </Alert>
+      </Snackbar>
+
       {/* Displays the pet bed on the page. */}
       <div className='pet-area'>
         <img src={petBed} alt='Pet bed' className='pet-bed' />
