@@ -1,11 +1,11 @@
 .login-page
 {
-    background-image: url("./closehouse.jpeg");
+    background-image: url("../assets/closehouse.jpeg");
     min-height: 100vh;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    display: flow-root;
+    display: flow-root; /* Removes the white gap at the top. */
 }
 
 .login-box

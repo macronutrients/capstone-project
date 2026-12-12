@@ -5,7 +5,7 @@
   left: 0;
   width: 250px;
   height: 100vh; /* Makes the sidebar cover the full screen height. */
-  padding: 40px 20px; /* Adds space inside the sidebar. */
+  padding: 36px 25px; /* Adds space inside the sidebar. */
   box-sizing: border-box; /* Includes padding in the sidebar's size so it does not become larger than intended. */
   display: flex;
   flex-direction: column; /* Arranges sidebar items vertically. */
@@ -14,14 +14,49 @@
   background-size: cover; /* Makes the background image cover the whole sidebar. */
 }
 
+/* Top section of the sidebar with the navigation buttons */
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Container for the title and toggle button. */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 12px; /* Adds space below the header. */
+}
+
+.sidebar-title {
+  font-size: 24px;
+  color: #392a62;
+  text-align: center;
+  margin: 0;
+  flex: 1;  /* Lets the title take up the remaining space. */
+}
+
 /* Button for opening and closing the sidebar. */
 .sidebar-toggle {
-  background: transparent;
   border: none;
-  font-size: 25px;
+  border-radius: 8px;
+  color: #392a62;
+  background-color: #b4c3f5;
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
-  align-self: flex-end; /* Moves the button to the right side of the sidebar. */
-  margin-top: -25px; /* Moves the button up. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Moves the toggle button slightly upward. */
+.sidebar-header .sidebar-toggle {
+  transform: translateY(-2px);
 }
 
 /* Positions the button used to open the sidebar. */
@@ -32,19 +67,17 @@
   margin: 0;
 }
 
-/* Top section of the sidebar with the navigation buttons */
-.sidebar-top {
-  display: flex;
-  flex-direction: column;
-  gap: 20px; /* Adds space between the buttons. */
-}
-
 /* Navigation and logout buttons */
 .nav-button,
 .logout-button {
-  padding: 15px;
+  padding: 14px 15px;
   border-radius: 10px; /* Rounds the corners of the buttons. */
   font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #392a62;
 }
 
 /* Sets the background color of navigation buttons. */
@@ -52,13 +85,13 @@
   background-color: #d2caff;
 }
 
-.logout-button {
-  background-color: #e6d3ec;
-}
-
 /* Shows which page is currently open (makes the button darker) */
 .nav-button:disabled {
-  color: black;
+  color: #392a62;
   background-color: #6f88d8;
   border: 1px solid #888;
+}
+
+.logout-button {
+  background-color: #e6d3ec;
 }
