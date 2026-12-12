@@ -212,7 +212,7 @@
   height: 150px;
 }
 
-/* Save and Cancel buttons */
+/* Save and cancel buttons */
 .habit-detail-left .edit-habit-actions {
   display: flex;
   justify-content: center;
@@ -242,6 +242,12 @@
   background-color: #eae0f9;
   border: 1px solid #c4b0e2;
   color: #333333;
+}
+
+/* Disabled Save button */
+.habit-detail-left .edit-habit-actions button:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
 }
 
 /* Calendar section */

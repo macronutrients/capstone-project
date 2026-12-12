@@ -8,16 +8,15 @@ function EditHabit({ habit, onSave, onCancel, showNotes = false }) {
   const [notes, setNotes] = useState(habit.notes || '')
   // Stores the notification state.
   const [alertOpen, setAlertOpen] = useState(false)
+  
+  // Checks if the habit description or notes have changed.
+  const hasChanges = description.trim() !== habit.description.trim() || (showNotes && notes.trim() !== (habit.notes || '').trim())
 
   // Gets the authentication token from localStorage.
   const token = localStorage.getItem('token')
 
   // Saves the edited habit.
   async function editHabit() {
-    // Prevents saving a habit with an empty description.
-    if (!description.trim()) {
-      return
-    }
     const updatedData = {}
     // Prevents changing the description of a completed habit.
     if (!habit.completed) {
@@ -103,7 +102,9 @@ function EditHabit({ habit, onSave, onCancel, showNotes = false }) {
       )}
       {/* Save and cancel buttons. */}
       <div className='edit-habit-actions'>
-        <button onClick={editHabit}>Save</button>
+        <button onClick={editHabit} disabled={!hasChanges || !description.trim()}>
+          Save
+        </button>
         <button onClick={onCancel}>Cancel</button>
       </div>
       
