@@ -111,6 +111,11 @@ const [currentPet, setCurrentPet] = useState(null)
     if (!habitDescription.trim()) {
       return
     }
+    // Prevents a duplicate habit from being added.
+    if (habits.some(habit => habit.description.trim().toLowerCase() === habitDescription.trim().toLowerCase())) {
+      showAlert('This habit already exists', 'warning')
+      return
+    }
 
     try {
       // Sends a request with the new habit data to the backend.
@@ -448,10 +453,10 @@ const [currentPet, setCurrentPet] = useState(null)
         </div>
       </main>
 
-      {/* Displays a notification after a habit deletion. */}
+      {/* Displays a notification. */}
       <Snackbar
         open={alert.open}
-        autoHideDuration={3000} // Automatically closes after 3 seconds.
+        autoHideDuration={3000} // Automatically hides it after 3 seconds.
         onClose={handleCloseAlert}
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
       >

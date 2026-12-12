@@ -1,10 +1,13 @@
 import { useState } from 'react'
+import { Snackbar, Alert, Portal } from '@mui/material'
 
 function EditHabit({ habit, onSave, onCancel, showNotes = false }) {
   // Stores the habit description for editing.
   const [description, setDescription] = useState(habit.description)
   // Stores the habit notes or an empty string if there are no notes.
   const [notes, setNotes] = useState(habit.notes || '')
+  // Stores the notification state.
+  const [alertOpen, setAlertOpen] = useState(false)
 
   // Gets the authentication token from localStorage.
   const token = localStorage.getItem('token')
@@ -26,21 +29,42 @@ function EditHabit({ habit, onSave, onCancel, showNotes = false }) {
     }
 
     try {
+      // Checks for duplicates when the description has changed.
+      if (!habit.completed && description.trim() !== habit.description.trim()) {
+        // Sends a request to get the habit list.
+        const habitsResponse = await fetch('/habits', {
+          headers: {
+            // Sends the authentication token for user verification.
+            Authorization: `Bearer ${token}`,
+          },
+        })
+        const habits = await habitsResponse.json()
+
+        // Checks if the request failed and logs the error message.
+        if (!habitsResponse.ok) {
+          console.error(habits.message)
+          return
+        }
+
+        // Prevents saving a duplicate habit.
+        if (habits.some((item) => item.id !== habit.id && item.description.trim().toLowerCase() === description.trim().toLowerCase())) {
+          setAlertOpen(true)
+          return
+        }
+      }
       // Sends a request to the backend to update the habit.
       const response = await fetch(`/habits/${habit.id}`, {
         method: 'PATCH',
         headers: {
           // Specifies that the data is in JSON format.
           'Content-Type': 'application/json',
-          // Sends the authentication token for user verification.
           Authorization: `Bearer ${token}`,
         },
         // Sends the updated habit data in JSON format.
         body: JSON.stringify(updatedData),
       })
       const data = await response.json()
-
-      // Checks if the request failed and logs the error message.
+      
       if (!response.ok) {
         console.error(data.message)
         return
@@ -55,11 +79,7 @@ function EditHabit({ habit, onSave, onCancel, showNotes = false }) {
 
   return (
     <div className='edit-habit'>
-      {showNotes && (
-        <div className='edit-habit-decoration'>
-          ༺ ✧ ༻
-        </div>
-      )}
+      {showNotes && <div className='edit-habit-decoration'>༺ ✧ ༻</div>}
       {/* Input field for editing the habit description. */}
       {showNotes && <label htmlFor='habit-description'>Description</label>}
       <input
@@ -86,6 +106,32 @@ function EditHabit({ habit, onSave, onCancel, showNotes = false }) {
         <button onClick={editHabit}>Save</button>
         <button onClick={onCancel}>Cancel</button>
       </div>
+      
+      {/* Displays a notification when a duplicate habit is found. */}
+      <Portal>
+        <Snackbar
+          open={alertOpen}
+          autoHideDuration={3000} // Automatically hides the notification after 3 seconds.
+          onClose={() => setAlertOpen(false)}
+          anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        >
+          <Alert
+            onClose={() => setAlertOpen(false)}
+            severity='warning'
+            sx={{
+              backgroundColor: '#c4545f',
+              color: 'white',
+              borderRadius: '8px',
+              boxShadow: 3,
+              '& .MuiAlert-icon': {
+                color: 'white',
+              },
+            }}
+          >
+            This habit already exists
+          </Alert>
+        </Snackbar>
+      </Portal>
     </div>
   )
 }
