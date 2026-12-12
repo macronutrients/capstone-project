@@ -1,7 +1,8 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link} from "react-router-dom";
 import "./Register.css";
+
 
 function Register() {
   const [email, setEmail] = useState("");
@@ -101,7 +102,7 @@ if (!responseText) {
             type="email"
             id="username"
             className="username"
-            placeholder="Enter email"
+            placeholder="Enter email (form _@_)"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             required
@@ -114,7 +115,7 @@ if (!responseText) {
             type="password"
             id="password"
             className="password"
-            placeholder="Create a password"
+            placeholder="Create a password (at least 8 characters)"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
@@ -127,7 +128,7 @@ if (!responseText) {
             type="password"
             id="confirm"
             className="confirm"
-            placeholder="Confirm Password"
+            placeholder="Confirm password (same as above)"
             value={confirm}
             onChange={(event) => setConfirm(event.target.value)}
             required
@@ -137,6 +138,7 @@ if (!responseText) {
           <button type="submit" id="con">
             Finish Registration
           </button>
+          <Link to="/" className="login-link">Already Have An Account?</Link>
         </form>
       </div>
     </div>

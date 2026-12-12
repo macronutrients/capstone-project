@@ -71,6 +71,15 @@ router.post("/collection", requireAuth, async(req, res) =>{ //name of link follo
 //updating the characters pet that he gets to see on his screen
 router.patch("/:petId/select", requireAuth, async (req, res) => {
     try{
+       if(req.params.petId === "starter"){
+        const updatedUser = await prisma.user.update({
+            where:{id: req.user.id}, data: {currentPetId: null}, select: {id: true, currentPetId: true}
+        });
+        return res.json({
+            message: "Starter pet selected",
+            user: updatedUser
+        });
+       }
         const collectionPet = await prisma.petCollection.findUnique({  //here we are just finding the right pet in pet collection
             where: { // we try to matc the pet with the userId and petId that we have stored compared to the requesters one
                 userId_petId: {userId: req.user.id, petId: Number(req.params.petId)}
