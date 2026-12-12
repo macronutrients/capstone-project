@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -21,9 +20,9 @@ function App() {
         <Route path="/register" element={<Register />} />
         {/* Shows the user's pet collection. */}
         <Route path="/collection" element={<PetCollection />} />
-        {/* Shows the details for a habit. */}
+        {/*Shows the pet shop*/}
         <Route path="/shop" element={<Shop/>} />
-        {/*shows the pet shop*/}
+        {/* Shows the details for a habit. */}
         <Route path="/habits/:id" element={<HabitDetail />} />
       </Routes>
     </BrowserRouter>
