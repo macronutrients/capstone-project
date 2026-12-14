@@ -95,3 +95,20 @@
 .logout-button {
   background-color: #e6d3ec;
 }
+/* Mobile sidebar */
+@media (max-width: 768px) {
+  .sidebar {
+    z-index: 100;
+    height: 100dvh;
+    max-width: 80vw;
+    overflow-y: auto;
+  }
+
+  .sidebar-toggle {
+    flex-shrink: 0;
+  }
+
+  .sidebar-toggle.open-sidebar {
+    z-index: 101;
+  }
+}
