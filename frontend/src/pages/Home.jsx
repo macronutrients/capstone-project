@@ -393,7 +393,7 @@ const [currentPet, setCurrentPet] = useState(null)
                         {openMenuId === habit.id && (
                           <div className='habit-dropdown'>
                             <button
-                              onClick={() => navigate(`/habits/${habit.id}`)}
+                              onClick={() => navigate(`/habit-details/${habit.id}`)}
                             >
                               <Eye size={16} /> details
                             </button>

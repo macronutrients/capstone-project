@@ -1,7 +1,7 @@
 const express = require("express"); //we are loading the express file that we downloaded key functions
 const router = express.Router();//one of our legendary functions provided by express
 
-const { PrismaClient } = require("../generated/prisma");
+const { PrismaClient } = require("../generated/prisma-deploy");
 const { PrismaPg } = require("@prisma/adapter-pg");
 
 const adapter = new PrismaPg({

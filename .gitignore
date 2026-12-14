@@ -1,0 +1,4 @@
+
+# Generated deployment files
+/backend/generated/
+/backend/prisma/schema.client.prisma

@@ -24,7 +24,7 @@ function App() {
         {/* Shows the details for a habit. */}
         <Route path="/shop" element={<Shop/>} />
         {/*shows the pet shop*/}
-        <Route path="/habits/:id" element={<HabitDetail />} />
+        <Route path="/habit-details/:id" element={<HabitDetail />} />
       </Routes>
     </BrowserRouter>
   );

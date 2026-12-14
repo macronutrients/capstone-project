@@ -13,11 +13,31 @@ const quoteRoutes = require("./routes/quoteRoutes");
 const cors = require("cors"); //now were back to the external packages, and this is what helps us get a different backend and frontend server link
  
 const app = express(); //here we store the express application object in the variable or the const variable called app
-const PORT = 3000; //const holder 3000 name PORT
+const PORT = process.env.PORT || 3000; //const holder 3000 name PORT
 
 app.use(cors()); //easier flow of communication helps with the unblocking of communication from frontend and backend when referring to the different links
 app.use(express.json()); //this line basically parses json bodies(basically json info) if the request comes with json info
+// Serve the built React frontend in production.
+if (process.env.NODE_ENV === "production") {
+    const path = require("node:path");
+    const frontendDirectory = path.join(__dirname, "../frontend/dist");
 
+    app.use(express.static(frontendDirectory));
+
+    app.use((req, res, next) => {
+        const isPageRequest =
+            req.method === "GET" &&
+            (req.get("accept") || "").includes("text/html");
+
+        if (isPageRequest) {
+            return res.sendFile(
+                path.join(frontendDirectory, "index.html")
+            );
+        }
+
+        next();
+    });
+}
 app.get("/", (req, res)=>{ //app is our application then we use get / is the address path used when communicating and req is the items the frontend is bringing while
     res.send("Backend is running"); //res is what the backend is giving back which in this case its a message saying that the backend is running
 });

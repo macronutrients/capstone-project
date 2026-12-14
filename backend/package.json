@@ -7,7 +7,8 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "contract:emit": "prisma contract emit"
+    "contract:emit": "prisma contract emit",
+    "build": "node scripts/prepare-prisma6.cjs && node node_modules/prisma/build/index.js generate --config prisma6.config.ts"
   },
   "keywords": [],
   "author": "",
@@ -20,7 +21,8 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "prisma-client-v6": "npm:@prisma/client@6.19.3"
   },
   "devDependencies": {
     "@prisma/cli-engine": "^0.7.0",

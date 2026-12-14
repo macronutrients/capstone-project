@@ -2,7 +2,7 @@
 const express = require("express"); //load express file legendary functions
 const router = express.Router(); //use the router legendary function
 
-const { PrismaClient } = require("../generated/prisma"); // load the prisma file this is technically a local file but it was ultimately gotten from somewhere else at some parts of it.
+const { PrismaClient } = require("../generated/prisma-deploy"); // load the prisma file this is technically a local file but it was ultimately gotten from somewhere else at some parts of it.
 const { requireAuth } = require("../middleware/authentiMiddware");
 const { PrismaPg } = require("@prisma/adapter-pg");
 
