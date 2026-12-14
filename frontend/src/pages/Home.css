@@ -383,3 +383,13 @@ position: absolute;}
     font-size: 20px;
     font-weight: bold;
 }
+/* Mobile layout */
+@media (max-width: 768px) {
+  .home-content {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 80px 15px 150px;
+    width: 100%;
+    mask-image: none;
+  }
+}
