@@ -32,9 +32,10 @@
   scrollbar-width: none; /* Hides the scrollbar. */
 }
 
-/* Adds space above the "My Habits" heading */
+/* "My Habits" heading */
 .home-content h2 {
-  margin-top: 40px;
+  margin-top: 15px;
+  color: #471962;
 }
 
 /* New habit section */
@@ -43,6 +44,7 @@
   gap: 10px;
   width: 100%;
   max-width: 500px; /* Prevents the section from becoming too wide. */
+  margin-bottom: 15px;
 }
 
 .add-habit input {
@@ -134,11 +136,37 @@
 }
 
 /* Save and cancel buttons */
+.edit-habit-actions {
+  display: flex;
+  gap: 10px;
+}
+
 .edit-habit-actions button {
-  border: none;
-  background: transparent;
+  padding: 6px 16px;
+  border-radius: 6px;
   font-size: 14px;
   cursor: pointer;
+  min-width: 80px;
+}
+
+/* Save button */
+.edit-habit-actions button:first-child {
+  background-color: #7963c4;
+  color: white;
+  border: none;
+}
+
+/* Cancel button */
+.edit-habit-actions button:last-child {
+  background-color: transparent;
+  color: #59466f;
+  border: 1px solid #a99ac9;
+}
+
+/* Disabled Save button */
+.edit-habit-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Three-dot menu button */
@@ -354,4 +382,14 @@ position: absolute;}
     margin: 0;
     font-size: 20px;
     font-weight: bold;
+}
+/* Mobile layout */
+@media (max-width: 768px) {
+  .home-content {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 80px 15px 150px;
+    width: 100%;
+    mask-image: none;
+  }
 }

@@ -1,9 +1,10 @@
 .register-page {
-    background-image: url("./farhouse.jpeg");
+    background-image: url("../assets/farhouse.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     min-height: 100vh;
+    display: flow-root; /* Removes the white gap at the top. */
 }
 .register-page .track
 {
@@ -78,7 +79,20 @@
     z-index: -1;
     color: blue;
 }
-
+.login-link
+{
+display: block;
+text-align: center;
+}
+body
+{
+    margin: 0;
+    padding: 0;
+}
+h1
+{
+margin-top: 0;
+}
 
 
 

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { House, PawPrint, ShoppingBag, LogOut } from 'lucide-react'
 import './Sidebar.css'
 
 function Sidebar() {
@@ -30,19 +31,22 @@ function Sidebar() {
       {sidebarOpen && (
         <aside className='sidebar'>
           <div className='sidebar-top'>
-            {/* Closes the sidebar when clicked. */}
-            <button
-              className='sidebar-toggle'
-              onClick={() => setSidebarOpen(false)}
-            >
-             ☰ 
-            </button>
+            <div className='sidebar-header'>
+              <h2 className='sidebar-title'>Habit Tracker</h2> 
+              {/* Closes the sidebar when clicked. */}
+              <button
+                className='sidebar-toggle'
+                onClick={() => setSidebarOpen(false)}
+              >
+              ☰ 
+              </button>
+            </div>
 
             <button className='nav-button'
             onClick={() => navigate('/home')}
             disabled={location.pathname === '/home'}
             >
-              Home
+              <House size={20} /> Home
             </button>
 
             <button
@@ -50,7 +54,7 @@ function Sidebar() {
               onClick={() => navigate('/collection')}
               disabled={location.pathname === '/collection'}
             >
-              Pets
+              <PawPrint size={20} fill='currentColor' /> Pets
             </button>
 
             {/* Opens the pet shop. */}
@@ -59,13 +63,13 @@ function Sidebar() {
               onClick={() => navigate('/shop')}
               disabled={location.pathname === '/shop'}
             >
-              Shop
+              <ShoppingBag size={20} /> Shop
             </button>
           </div>
 
           {/* Returns the user to the login page. */}
           <button className='logout-button' onClick={logout}> {/*now on top of going back to the login page we also remove the digital pass */}
-            LOGOUT
+            <LogOut size={20} /> LOGOUT
           </button>
         </aside>
       )}

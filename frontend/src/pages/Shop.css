@@ -3,7 +3,7 @@
   display: flex;
   height: 100dvh;
   overflow: hidden;
-  background-image: url('../assets/pet-room.png');
+  background-image: url('../assets/shop.png');
   background-size: cover;
   background-position: center;
 }
@@ -92,9 +92,10 @@
 }
 
 /* Smaller spacing on narrow screens */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .shop-content {
-    padding: 30px 12px;
+    margin-left: 0;
+    padding: 80px 15px 30px;
   }
 
   .shop-grid {
