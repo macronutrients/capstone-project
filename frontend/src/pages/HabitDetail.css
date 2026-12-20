@@ -54,6 +54,7 @@
   white-space: nowrap; /* Keeps the heading on one line. */
   font-size: 30px;
   margin: 0; /* Removes the default spacing around the heading. */
+  color: #522755;
 }
 
 .back-button {
@@ -183,7 +184,7 @@
   color: #bc795e;
   letter-spacing: 5px;
   line-height: 1;
-  transform: translateY(-10px);
+  transform: translateY(-10px) translateX(6px);
 }
 
 /* Description and notes labels */

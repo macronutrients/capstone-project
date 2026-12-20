@@ -322,9 +322,9 @@ const [currentPet, setCurrentPet] = useState(null)
     habitMessage = 'There are no habits to display.'
   }
 
-  // Moves completed habits to the bottom of the list.
+  // Moves completed habits to the bottom and sorts by creation date (newest first).
   const sortedHabits = [...habits].sort((a, b) => {
-    return Number(a.completed) - Number(b.completed)
+    return Number(a.completed) - Number(b.completed) || new Date(b.createdAt) - new Date(a.createdAt)
   })
 
   return (
