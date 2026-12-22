@@ -24,9 +24,7 @@ function Home() {
   const [habits, setHabits] = useState([])
   // Stores the ID of the habit being edited.
   const [editingHabitId, setEditingHabitId] = useState(null)
-
   const [streak, setStreak] = useState(0) //creates the react state
-  const [stars, setStars] = useState(0)
 
   // Stores the ID of the habit with the open menu.
   const [openMenuId, setOpenMenuId] = useState(null)
@@ -41,7 +39,7 @@ function Home() {
   const navigate = useNavigate()
 
   const token = localStorage.getItem('token') //frontend longer term storagelocalstorage, used and get token from it and call it token
-const [currentPet, setCurrentPet] = useState(null)
+  const [currentPet, setCurrentPet] = useState(null)
   // fixes the issue of starting with streak 0 when not touching the habits yet, 
   async function getUser(){
     try { //literal copy and paste of get habit with minor changes
@@ -56,24 +54,10 @@ const [currentPet, setCurrentPet] = useState(null)
       }
       // Stores the retrieved streak in the data.streak react state.
       setStreak(data.streak) //takes the streak from the backend and updates react state
-      
-      const rewardResponse = await fetch('/rewards/status', {
-  headers: {
-    Authorization: `Bearer ${token}`,
-  },
-})
-
-// if (rewardResponse.ok) {
-//   const rewardData = await rewardResponse.json()
-//   setStars(rewardData.stars)
-// } else {
-//   console.error('Unable to retrieve stars')
-// }
-
 
       const collectionResponse = await fetch(`/pets/collection/${data.id}`, {
         headers:{Authorization: `Bearer ${token}`},
-      }, )
+      })
       if(!collectionResponse.ok){
         setCurrentPet(null)
         console.error("unable to load the pet collection")
@@ -81,12 +65,11 @@ const [currentPet, setCurrentPet] = useState(null)
       }
       const collection = await collectionResponse.json()
       const selectedEntry = collection.find((entry)=> entry.petId ===data.currentPetId,)
-
       
       setCurrentPet(selectedEntry?.pet ?? null)
 
     } catch (error) {
-      console.error('Error loading habits:', error)
+      console.error('Error loading user data:', error)
     }
   }
   
@@ -251,36 +234,36 @@ const [currentPet, setCurrentPet] = useState(null)
   // Loads the habits when the page opens.
   useEffect(() => {
     if(token){
-    getHabits()
-    getUser() //the new function that we created to deal with the streaks updating when loading the page
+      getHabits()
+      getUser() //the new function that we created to deal with the streaks updating when loading the page
     }
     sessionStorage.removeItem("showLoginCelebration")
     if(!showWelcomeEffect) return //reduced motion stuff 
 
-  //skipping if option selected
-  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-    setShowWelcomeEffect(false)
-    return
-  }
+    //skipping if option selected
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      setShowWelcomeEffect(false)
+      return
+    }
 
-  //launching the confetti as the white overlay starts revealing the page.
-  const confettiTimer = setTimeout(()=>{
-    confetti({
-      particleCount: 150, spread: 100, origin: {y:0.6}, zIndex: 10000, disableForReducedMotion: true,
+    //launching the confetti as the white overlay starts revealing the page.
+    const confettiTimer = setTimeout(()=>{
+      confetti({
+        particleCount: 150, spread: 100, origin: {y:0.6}, zIndex: 10000, disableForReducedMotion: true,
 
-    })
-  }, 250)
+      })
+    }, 250)
 
-  //get rid of the overlay when done
-  const flashTimer =setTimeout(()=> {
-    setShowWelcomeEffect(false)
-  }, 800)
+    //get rid of the overlay when done
+    const flashTimer =setTimeout(()=> {
+      setShowWelcomeEffect(false)
+    }, 800)
 
-  return () =>{
-    clearTimeout(confettiTimer)
-    clearTimeout(flashTimer)
+    return () =>{
+      clearTimeout(confettiTimer)
+      clearTimeout(flashTimer)
 
-  }
+    }
   }, [])
   
   // Hides habit cards when they start to look cut off while scrolling.
@@ -376,22 +359,22 @@ const [currentPet, setCurrentPet] = useState(null)
               backgroundColor = '#d4fadb'
             }
             return (
-            <motion.div
-              layout='position'
-              className='habit-card'
-              key={habit.id}
-              animate={{
-                backgroundColor
-              }}
-              transition={{
-                layout: {
-                  duration: 0.7,
-                  ease: 'easeInOut'
-                },
-                backgroundColor: {
-                  duration: 0.4
-                }
-              }}
+              <motion.div
+                layout='position'
+                className='habit-card'
+                key={habit.id}
+                animate={{
+                  backgroundColor
+                }}
+                transition={{
+                  layout: {
+                    duration: 0.7,
+                    ease: 'easeInOut'
+                  },
+                  backgroundColor: {
+                    duration: 0.4
+                  }
+                }}
               >
                 {/* Shows the three-dot menu button when the habit is not being edited. */}
                 {editingHabitId !== habit.id && (
@@ -498,9 +481,10 @@ const [currentPet, setCurrentPet] = useState(null)
         <img src={petBed} alt='Pet bed' className='pet-bed' />
         <div className="pet-with-streak">
          <img 
-        src={currentPet?.imageUrl || "/images/pets/Nitro.png"}
-      alt={currentPet?.name || currentPet?.apiPetId || 'Starter pet rock'}
-    className="pet-on-bed"/>
+          src={currentPet?.imageUrl || "/images/pets/Nitro.png"}
+          alt={currentPet?.name || currentPet?.apiPetId || 'Starter pet rock'}
+          className="pet-on-bed"
+        />
     <div className = "streak-display"
       role="img"
       aria-label={`${streak} ${streak === 1 ? 'day': 'days'} streak`}>
